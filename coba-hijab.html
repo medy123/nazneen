@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Coba Hijab Naazneen — upload foto wajahmu dan lihat bagaimana hijab Naazneen terlihat. Overlay interaktif atau generate dengan AI." />
+  <title>Coba Hijab — Naazneen</title>
+  <link rel="icon" type="image/jpeg" href="logo_nazneen.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <a class="skip-link" href="#tryon">Langsung ke alat Coba Hijab</a>
+
+  <!-- ===================== NAVBAR ===================== -->
+  <header class="nav" id="nav">
+    <div class="nav__inner container">
+      <a class="nav__brand" href="index.html" aria-label="Naazneen — kembali ke beranda">
+        <img class="nav__logo" src="logo_nazneen.jpg" alt="Logo Naazneen" width="42" height="42" />
+        <span class="nav__name">Naazneen</span>
+      </a>
+
+      <button class="nav__toggle" id="navToggle" aria-label="Buka menu navigasi" aria-expanded="false" aria-controls="navMenu">
+        <span class="nav__bar"></span>
+        <span class="nav__bar"></span>
+        <span class="nav__bar"></span>
+      </button>
+
+      <nav class="nav__menu" id="navMenu" aria-label="Navigasi utama">
+        <a class="nav__link" href="index.html#home">Beranda</a>
+        <a class="nav__link" href="index.html#tentang">Tentang</a>
+        <a class="nav__link" href="index.html#produk">Koleksi</a>
+        <a class="nav__link nav__link--active" href="coba-hijab.html" aria-current="page">Coba Hijab</a>
+        <a class="nav__link" href="index.html#kontak">Kontak</a>
+        <a class="btn btn--cta nav__cta" href="https://wa.me/6283172941924" target="_blank" rel="noopener">Order</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===================== TRY-ON HERO ===================== -->
+    <section class="tryon-hero">
+      <div class="container tryon-hero__inner">
+        <p class="eyebrow reveal">Virtual Fitting Room</p>
+        <h1 class="tryon-hero__title reveal">Coba Hijab <em>Naazneen</em></h1>
+        <p class="tryon-hero__sub reveal">
+          Upload foto wajahmu, lalu pilih seri hijab favorit. Geser &amp; atur ukurannya
+          hingga pas — atau biarkan AI membuatkan konsepnya. Tanpa perlu datang ke toko.
+        </p>
+      </div>
+    </section>
+
+    <!-- ===================== TRY-ON TOOL ===================== -->
+    <section class="tryon section" id="tryon">
+      <div class="tryon__layout container">
+        <!-- Kontrol -->
+        <aside class="tryon__side">
+          <div class="tryon__panel reveal">
+            <h3 class="tryon__panel-title"><span>1</span>Upload Foto</h3>
+            <div class="drop" id="drop" role="button" tabindex="0" aria-label="Upload foto wajah">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+              <p>Klik atau seret foto di sini</p>
+              <span>Format JPG / PNG. Foto menghadap depan paling bagus.</span>
+            </div>
+            <input type="file" id="fileInput" accept="image/*" hidden />
+          </div>
+
+          <div class="tryon__panel reveal">
+            <h3 class="tryon__panel-title"><span>2</span>Pilih Mode</h3>
+            <div class="tabs" id="modeTabs">
+              <button class="tab active" data-mode="overlay" type="button">Overlay Hijab</button>
+              <button class="tab" data-mode="ai" type="button">AI Generate</button>
+            </div>
+
+            <!-- Overlay controls -->
+            <div id="overlayControls">
+              <label class="tryon__label" for="hijabPicker">Pilih Seri Hijab</label>
+              <div class="hijab-picker" id="hijabPicker"></div>
+
+              <label class="tryon__label" for="scaleRange">Ukuran</label>
+              <input class="range" type="range" id="scaleRange" min="60" max="180" value="100" />
+              <label class="tryon__label" for="yRange">Posisi Atas / Bawah</label>
+              <input class="range" type="range" id="yRange" min="-220" max="220" value="0" />
+              <label class="tryon__label" for="xRange">Posisi Kiri / Kanan</label>
+              <input class="range" type="range" id="xRange" min="-220" max="220" value="0" />
+              <label class="tryon__label" for="opacityRange">Transparansi</label>
+              <input class="range" type="range" id="opacityRange" min="50" max="100" value="100" />
+
+              <div class="tryon__buttons">
+                <button class="btn btn--ghost" id="autoBtn" type="button">Rapikan Otomatis</button>
+                <button class="btn btn--ghost" id="resetBtn" type="button">Reset</button>
+              </div>
+              <p class="hint" id="detectHint">Geser hijab dengan menyeretnya langsung pada foto, atau pakai slider.</p>
+            </div>
+
+            <!-- AI controls -->
+            <div id="aiControls" hidden>
+              <label class="tryon__label" for="hfToken">Token Hugging Face (gratis)</label>
+              <input class="input" type="password" id="hfToken" placeholder="hf_xxxxxxxx" autocomplete="off" />
+              <p class="hint">Buat akun gratis di huggingface.co, lalu buat token di <em>Settings &rarr; Access Tokens</em>. Disimpan di browser kamu.</p>
+
+              <label class="tryon__label" for="aiSeries">Seri / Gaya Hijab</label>
+              <select class="input" id="aiSeries">
+                <option value="Fatima Series">Fatima — burgundy elegant</option>
+                <option value="Hayya Series">Hayya — dusty mauve soft</option>
+                <option value="Airy Veil">Airy — light stone taupe</option>
+                <option value="Aisha Shawl">Aisha — warm mocha</option>
+              </select>
+
+              <button class="btn btn--primary tryon__ai-btn" id="aiGenerate" type="button">Generate dengan AI</button>
+              <p class="hint" id="aiStatus">Mode gratis memakai kredit bulanan akun HF kamu.</p>
+            </div>
+          </div>
+        </aside>
+
+        <!-- Stage -->
+        <div class="tryon__stage reveal">
+          <div class="tryon__canvas-wrap" id="canvasWrap">
+            <canvas id="canvas" width="720" height="900"></canvas>
+            <div class="placeholder" id="placeholder">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78Z"/></svg>
+              <p>Fotomu akan tampil di sini</p>
+            </div>
+            <div class="ai-result" id="aiResult" hidden>
+              <img id="aiResultImg" alt="Hasil generate AI" />
+            </div>
+            <div class="loading" id="loading" hidden>
+              <span class="spinner" aria-hidden="true"></span>
+              <p>Memproses&hellip;</p>
+            </div>
+          </div>
+
+          <div class="tryon__result-actions">
+            <button class="btn btn--primary" id="downloadBtn" type="button" disabled>Download Hasil</button>
+            <a class="btn btn--ghost" id="aiDownloadBtn" href="#" download="naazneen-hijab-ai.png" hidden>Download Hasil AI</a>
+          </div>
+          <p class="status" id="status" role="status"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== CARA KERJA ===================== -->
+    <section class="tryon-steps section">
+      <div class="container">
+        <header class="section__head reveal">
+          <p class="eyebrow">Cara Pakai</p>
+          <h2 class="section__title">Tiga Langkah Mudah</h2>
+        </header>
+        <ol class="tryon-steps__grid">
+          <li class="tryon-steps__item reveal"><span>1</span><h3>Upload Foto</h3><p>Gunakan foto wajah menghadap depan dengan pencahayaan cukup.</p></li>
+          <li class="tryon-steps__item reveal"><span>2</span><h3>Atur Hijab</h3><p>Pilih seri, lalu geser dan atur ukuran hingga pas di wajahmu.</p></li>
+          <li class="tryon-steps__item reveal"><span>3</span><h3>Download</h3><p>Simpan hasilnya atau share ke kami untuk pesan koleksi.</p></li>
+        </ol>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div class="footer__brand">
+        <img class="footer__logo" src="logo_nazneen.jpg" alt="Logo Naazneen" width="40" height="40" />
+        <div>
+          <strong>Naazneen</strong>
+          <span>Syar'i Elegant &amp; Trendy</span>
+        </div>
+      </div>
+      <p class="footer__copy">&copy; <span id="year"></span> Naazneen.id — Fashion Muslim.</p>
+    </div>
+  </footer>
+
+  <a class="wa-float" href="https://wa.me/6283172941924" target="_blank" rel="noopener" aria-label="Chat via WhatsApp">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+    <span class="wa-float__tooltip">Chat via WhatsApp</span>
+  </a>
+
+  <button class="to-top" id="toTop" aria-label="Kembali ke atas">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg>
+  </button>
+
+  <script src="script.js"></script>
+  <script src="hijab-data.js"></script>
+  <script src="coba-hijab.js"></script>
+</body>
+</html>
